@@ -1,0 +1,13 @@
+{
+  "name": "anyfile-download-manager",
+  "version": "1.0.0",
+  "description": "A desktop download manager for direct HTTP and HTTPS links.",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

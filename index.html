@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>AnyFile Downloads</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">↓</div>
+          <div><strong>anyfile</strong><span>DOWNLOAD MANAGER</span></div>
+        </div>
+        <div class="sidebar-label">LIBRARY</div>
+        <nav class="filters" aria-label="Download filters">
+          <button class="filter active" data-filter="all"><span class="filter-icon">▤</span> All downloads <span class="count" id="count-all">0</span></button>
+          <button class="filter" data-filter="downloading"><span class="filter-icon">◷</span> In progress <span class="count" id="count-active">0</span></button>
+          <button class="filter" data-filter="complete"><span class="filter-icon">✓</span> Finished <span class="count" id="count-complete">0</span></button>
+          <button class="filter" data-filter="paused"><span class="filter-icon">Ⅱ</span> Paused</button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="status-dot"></div>
+          <div><strong>Ready to download</strong><span>Any file type · HTTP / HTTPS</span></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div><span class="eyebrow">YOUR LIBRARY</span><h1>Downloads</h1></div>
+          <div class="topbar-right"><span class="secure-mark">▣</span> Files stay on your device</div>
+        </header>
+
+        <section class="add-card" aria-labelledby="add-title">
+          <div class="add-heading">
+            <div class="add-icon">↧</div>
+            <div><h2 id="add-title">Add a download</h2><p>Paste a direct link to any file on the web.</p></div>
+          </div>
+          <form id="download-form">
+            <label class="sr-only" for="url-input">File URL</label>
+            <div class="url-row">
+              <span class="link-icon" aria-hidden="true">↗</span>
+              <input id="url-input" type="url" placeholder="https://example.com/your-file.zip" autocomplete="url" required>
+              <button class="primary-button" type="submit"><span>↓</span> Start download</button>
+            </div>
+            <div class="form-footer">
+              <div class="folder-picker"><span class="folder-icon">▰</span><span id="folder-label">Save to Downloads</span><button type="button" id="choose-folder">Change folder</button></div>
+              <span class="format-note"><span>✓</span> Any format supported</span>
+            </div>
+          </form>
+          <p class="form-error" id="form-error" role="alert"></p>
+        </section>
+
+        <section class="list-section">
+          <div class="list-heading">
+            <div><h2 id="list-title">All downloads</h2><p id="list-subtitle">Your recent files will appear here.</p></div>
+            <button class="text-button" id="clear-finished" type="button">Clear finished</button>
+          </div>
+          <div class="download-list" id="download-list"></div>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-art"><span>↓</span><i></i><i></i><i></i></div>
+            <strong>No downloads yet</strong>
+            <p>Add a file link above and it’ll show up here.</p>
+          </div>
+        </section>
+        <footer class="main-footer"><span>Downloads are saved locally on your device.</span><span>Up to 3 simultaneous downloads</span></footer>
+      </main>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
